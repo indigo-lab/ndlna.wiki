@@ -2,16 +2,16 @@
 
 主にリンクセットの作成過程についての情報
 
-## sameAs リンクセット
+## 1.sameAs リンクセット
 
-### 1. 方針
+### 1-1. 方針
 
 2015年11月のハッカソン実施当時は Web NDL Authorities の人物リストを取得した上で
 DBpedia Japanese の名前、年齢を頼りに名寄せ作業をしていたが、
 その後の調査で VIAF のダンプデータから VIAF と NDL、 VIAF と Wikipedia Japanese との対応が得られることがわかったので
 こちらをソースとしてリンクセットの作成作業をした。
 
-### 2. VIAF データの取得
+### 1-2. VIAF データの取得
 
 以下のページにて VIAF Dataset が提供されている。
 
@@ -25,7 +25,7 @@ VIAF Identifier と NDL/Wikipedia の対応を記述したデータとなって�
 * ライセンスは [ODC-by 1.0](http://opendatacommons.org/licenses/by/1.0/) であることに注意
 
 
-### 3. VIAF データからのリンクセット作成
+### 1-3. VIAF データからのリンクセット作成
 
 ファイルフォーマットは以下のような TSV ファイルである。
 
@@ -59,7 +59,7 @@ VIAF の URI をキーとして Wikipedia (ja) と NDL の対応関係を作り�
 ...
 ```
 
-### 4. 人物によるフィルタリング
+### 1-4. 人物によるフィルタリング
 
 上記のリンクセットは NDL と DBpedia の任意のリソースを関連付けているが、
 当初目標は「人物」のリンクセットであったため、不要なトリプルを取り除く必要がある。
@@ -74,7 +74,7 @@ SELECT ?s WHERE { ?s a <http://xmlns.com/foaf/0.1/Person> . }
 * 上記 SPARQL endpoint は一度のクエリーで上限100件と設定されている
 * 実際には OFFSET を変更して繰り返しデータ取得する必要があることに注意
 
-## knows リンクセット
+## 2. knows リンクセット
 
 sameAs リンクセットと DBpedia Japanese が同じ SPARQL Endpoint に入っているものと仮定すると、
 knows リンクセットは以下の SPARQL の実行結果を整形することで得られる。
